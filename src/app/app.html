@@ -5,7 +5,11 @@
   </header>
 
   <main>
+     <h2>Mis tareas</h2>
 
+    <app-task-form
+      (tareaCreada)="agregarTarea($event)">
+    </app-task-form>
   </main>
 
 </div>

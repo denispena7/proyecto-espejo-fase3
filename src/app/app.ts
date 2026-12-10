@@ -1,12 +1,15 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { TaskForm } from './components/task-form/task-form';
+
 import { Tarea, Filtro } from './models/tarea.interface';
 import { TaskService } from './services/task.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [TaskForm],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -36,6 +39,14 @@ export class App implements OnInit {
     this.cdr.detectChanges();
 
   }, 1500);
+
+  }
+
+    agregarTarea(tarea: Tarea): void {
+
+    this.taskService.agregarTarea(tarea);
+
+    this.tareas = this.taskService.obtenerTareas();
 
   }
 }

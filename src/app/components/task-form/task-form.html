@@ -1,0 +1,29 @@
+<form id="form-tareas" (submit)="agregarTarea(); $event.preventDefault()">
+
+  <input
+    #campoTitulo
+    type="text"
+    id="input-titulo"
+    placeholder="¿Qué necesitas hacer?"
+    [value]="titulo"
+    (input)="titulo = campoTitulo.value"
+  >
+
+  <select
+    #selectorPrioridad
+    id="select-prioridad"
+    [value]="prioridad"
+    (change)="actualizarPrioridad(selectorPrioridad.value)"
+  >
+    @for (opcion of prioridades; track opcion) {
+      <option [value]="opcion">
+        {{ opcion }}
+      </option>
+    }
+  </select>
+
+  <button type="submit">
+    Añadir Tarea
+  </button>
+
+</form>
