@@ -45,3 +45,60 @@ main h2 {
   margin-bottom: 15px;
 }
 
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+.cabecera {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cabecera h1 {
+  font-size: 2.5rem;
+  color: #646cff;
+}
+
+.cabecera p {
+  color: #aaa;
+}
+
+main h2 {
+  margin-bottom: 15px;
+}
+
+/* FORMULARIO */
+
+#form-tareas {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+#input-titulo,
+#select-prioridad {
+  padding: 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background-color: #2a2a35;
+  color: #fff;
+}
+
+#input-titulo {
+  flex: 1;
+  min-width: 0;
+}
+
+#form-tareas button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: #646cff;
+  color: #fff;
+  cursor: pointer;
+}
+

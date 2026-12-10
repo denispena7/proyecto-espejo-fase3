@@ -1,0 +1,35 @@
+<ul id="lista-tareas">
+
+  @for (tarea of tareas; track tarea.id) {
+
+    <li [class.completada]="tarea.completada">
+
+      <span>{{ tarea.titulo }}</span>
+
+      <span
+        class="prioridad"
+        [class.alta]="tarea.prioridad === 'Alta'"
+        [class.media]="tarea.prioridad === 'Media'"
+        [class.baja]="tarea.prioridad === 'Baja'"
+      >
+        {{ tarea.prioridad }}
+      </span>
+
+      <button
+        type="button"
+        (click)="cambiarEstado(tarea.id)"
+      >
+        {{ tarea.completada ? 'Marcar pendiente' : 'Completar' }}
+      </button>
+
+    </li>
+
+  } @empty {
+
+    <li>
+      Todavía no hay tareas.
+    </li>
+
+  }
+
+</ul>

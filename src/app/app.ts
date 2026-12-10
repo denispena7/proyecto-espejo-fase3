@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { TaskForm } from './components/task-form/task-form';
+import { TaskList } from './components/task-list/task-list';
 
 import { Tarea, Filtro } from './models/tarea.interface';
 import { TaskService } from './services/task.service';
@@ -9,7 +10,7 @@ import { TaskService } from './services/task.service';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [TaskForm],
+  imports: [TaskForm, TaskList],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -49,4 +50,6 @@ export class App implements OnInit {
     this.tareas = this.taskService.obtenerTareas();
 
   }
+
+
 }
