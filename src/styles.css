@@ -102,3 +102,106 @@ main h2 {
   cursor: pointer;
 }
 
+/* FILTROS */
+
+.filtros {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filtros button {
+  padding: 9px 16px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background-color: #2a2a35;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.filtros button.active {
+  background-color: #646cff;
+  border-color: #646cff;
+  color: #fff;
+}
+
+/* LISTA DE TAREAS */
+
+#lista-tareas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-tareas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #2a2a35;
+}
+
+/* ESTADO COMPLETADO */
+
+#lista-tareas li.completada span:first-child {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* PRIORIDADES */
+
+.prioridad {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.prioridad.alta {
+  color: #ff6464;
+}
+
+.prioridad.media {
+  color: #e6b450;
+}
+
+.prioridad.baja {
+  color: #64c88a;
+}
+
+/* BOTONES DE TAREAS */
+
+#lista-tareas button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #646cff;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* CARGA */
+
+#loading-state {
+  padding: 25px;
+  text-align: center;
+  color: #aaa;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .contenedor {
+    margin: 20px auto;
+  }
+
+  #form-tareas {
+    flex-direction: column;
+  }
+
+  #lista-tareas li {
+    flex-wrap: wrap;
+  }
+}
