@@ -1,1 +1,47 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* ESTILOS GENERALES */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #1e1e24;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+.cabecera {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cabecera h1 {
+  font-size: 2.5rem;
+  color: #646cff;
+}
+
+.cabecera p {
+  color: #aaa;
+}
+
+main h2 {
+  margin-bottom: 15px;
+}
+

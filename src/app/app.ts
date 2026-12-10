@@ -1,5 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+import { Tarea, Filtro } from './models/tarea.interface';
+import { TaskService } from './services/task.service';
 
 @Component({
   selector: 'app-root',
@@ -7,6 +10,32 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('proyecto-espejo-fase3');
+
+export class App implements OnInit {
+  titulo = 'DevTask';
+
+  tareas: Tarea[] = [];
+
+  filtroActual: Filtro = 'Todas';
+
+  cargando = true;
+
+  constructor(
+    private taskService: TaskService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+
+  setTimeout(() => {
+
+    this.tareas = this.taskService.obtenerTareas();
+
+    this.cargando = false;
+
+    this.cdr.detectChanges();
+
+  }, 1500);
+
+  }
 }
